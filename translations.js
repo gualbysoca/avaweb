@@ -13,6 +13,7 @@ const translations = {
         // Hero
         hero_title: "El Arte Suave en su Máxima Expresión",
         hero_desc: "Disciplina, técnica y evolución constante. Únete a nuestra comunidad y transforma tu vida a través del Brazilian Jiu Jitsu.",
+        kids_banner_cta: "Inscribir por WhatsApp",
         
         // Philosophy
         phil_title: "Nuestra Filosofía",
@@ -25,6 +26,8 @@ const translations = {
         sched_subtitle: "Lunes a Viernes",
         sched_morning: "Mañana",
         sched_noon: "Mediodía",
+        sched_afternoon: "Tarde",
+        sched_kids_init: "BJJ Kids (inicial)",
         sched_kids: "BJJ Kids",
         sched_night: "Noche",
         
@@ -123,6 +126,7 @@ const translations = {
         
         hero_title: "The Gentle Art at its Best",
         hero_desc: "Discipline, technique, and constant evolution. Join our community and transform your life through Brazilian Jiu Jitsu.",
+        kids_banner_cta: "Enroll via WhatsApp",
         
         phil_title: "Our Philosophy",
         phil_subtitle: "More than a sport, a lifestyle",
@@ -133,6 +137,8 @@ const translations = {
         sched_subtitle: "Monday to Friday",
         sched_morning: "Morning",
         sched_noon: "Noon",
+        sched_afternoon: "Afternoon",
+        sched_kids_init: "BJJ Kids (Beginner)",
         sched_kids: "BJJ Kids",
         sched_night: "Night",
         
@@ -227,6 +233,7 @@ const translations = {
         
         hero_title: "A Arte Suave em sua Expressão Máxima",
         hero_desc: "Disciplina, técnica e evolução constante. Junte-se à nossa comunidade e transforme sua vida através do Brazilian Jiu Jitsu.",
+        kids_banner_cta: "Inscrever pelo WhatsApp",
         
         phil_title: "Nossa Filosofia",
         phil_subtitle: "Mais que um esporte, um estilo de vida",
@@ -237,6 +244,8 @@ const translations = {
         sched_subtitle: "Segunda a Sexta",
         sched_morning: "Manhã",
         sched_noon: "Meio-dia",
+        sched_afternoon: "Tarde",
+        sched_kids_init: "BJJ Kids (Iniciante)",
         sched_kids: "BJJ Kids",
         sched_night: "Noite",
         

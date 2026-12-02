@@ -106,30 +106,48 @@ document.addEventListener('DOMContentLoaded', () => {
     // Carousel Logic
     const slides = document.querySelectorAll('.carousel-slide');
     const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.carousel-arrow--prev');
+    const nextBtn = document.querySelector('.carousel-arrow--next');
+    const CAROUSEL_AUTOPLAY_MS = 6000;
+    const SWIPE_THRESHOLD_PX = 50;
     let currentSlideIndex = 0;
     let carouselInterval;
 
     const showSlide = (index) => {
         if (slides.length === 0) return;
-        slides.forEach(slide => slide.classList.remove('active'));
-        dots.forEach(dot => dot.classList.remove('active'));
 
-        slides[index].classList.add('active');
-        dots[index].classList.add('active');
-        currentSlideIndex = index;
+        const safeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIdx) => {
+            slide.classList.toggle('active', slideIdx === safeIndex);
+        });
+        dots.forEach((dot, dotIdx) => {
+            dot.classList.toggle('active', dotIdx === safeIndex);
+        });
+        currentSlideIndex = safeIndex;
     };
 
     const nextSlide = () => {
-        let nextIndex = (currentSlideIndex + 1) % slides.length;
-        showSlide(nextIndex);
+        if (slides.length <= 1) return;
+        showSlide(currentSlideIndex + 1);
+    };
+
+    const prevSlide = () => {
+        if (slides.length <= 1) return;
+        showSlide(currentSlideIndex - 1);
     };
 
     const startCarousel = () => {
-        carouselInterval = setInterval(nextSlide, 5000); // Cambia cada 5 segundos
+        if (slides.length <= 1) return;
+        clearInterval(carouselInterval);
+        carouselInterval = setInterval(nextSlide, CAROUSEL_AUTOPLAY_MS);
+    };
+
+    const stopCarousel = () => {
+        clearInterval(carouselInterval);
     };
 
     const resetCarousel = () => {
-        clearInterval(carouselInterval);
+        stopCarousel();
         startCarousel();
     };
 
@@ -141,11 +159,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Touch Swipe Logic for Carousel
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetCarousel();
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetCarousel();
+        });
+    }
+
+    // Touch Swipe & Hover Pause Logic for Carousel
     const carouselContainer = document.querySelector('.hero-carousel-container');
     if (carouselContainer) {
         let touchStartX = 0;
         let touchEndX = 0;
+
+        carouselContainer.addEventListener('mouseenter', stopCarousel);
+        carouselContainer.addEventListener('mouseleave', startCarousel);
 
         carouselContainer.addEventListener('touchstart', e => {
             touchStartX = e.changedTouches[0].screenX;
@@ -153,25 +188,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         carouselContainer.addEventListener('touchend', e => {
             touchEndX = e.changedTouches[0].screenX;
-            handleSwipe();
-        }, { passive: true });
+            const deltaX = touchStartX - touchEndX;
+            if (Math.abs(deltaX) <= SWIPE_THRESHOLD_PX) return;
 
-        const handleSwipe = () => {
-            const swipeThreshold = 50;
-            if (touchStartX - touchEndX > swipeThreshold) {
-                // Swiped left, go to next
+            if (deltaX > 0) {
                 nextSlide();
-                resetCarousel();
-            } else if (touchEndX - touchStartX > swipeThreshold) {
-                // Swiped right, go to prev
-                let prevIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
-                showSlide(prevIndex);
-                resetCarousel();
+            } else {
+                prevSlide();
             }
-        };
+            resetCarousel();
+        }, { passive: true });
     }
 
-    if (slides.length > 0) {
+    if (slides.length > 1) {
         startCarousel();
     }
 
