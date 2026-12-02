@@ -14,17 +14,9 @@
     --spacing-md: 1rem;
     --spacing-lg: 1.5rem;
     --spacing-xl: 2rem;
-    --hero-navbar-offset: 4.6rem;
-    --hero-dots-offset: 2.5rem;
-    --carousel-arrow-size: 3rem;
-    --carousel-arrow-size-mobile: 2.4rem;
     --radius-circle: 50%;
-    --surface-overlay-subtle: rgba(0, 0, 0, 0.45);
-    --border-overlay-subtle: rgba(255, 255, 255, 0.25);
     --schedule-card-min-width: 18.75rem;
     --border-width-accent: 2px;
-    --mobile-banner-cta-offset: 5.5rem;
-    --mobile-banner-pos-y: 32%;
 }
 
 * {
@@ -232,8 +224,7 @@ h3 {
 
 /* Hero Carousel Section */
 .hero-carousel-container {
-    min-height: 100vh;
-    height: max(100svh, calc(var(--hero-navbar-offset) + (100dvw * 9 / 16) + var(--hero-dots-offset)));
+    height: 100vh;
     position: relative;
     overflow: clip;
     background-color: var(--accent-dark);
@@ -317,71 +308,15 @@ h3 {
     box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15);
 }
 
-.carousel-slide--graphic {
-    background-image: url('assets/images/banner-clases-ninos-inicial.jpg');
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    background-position: center var(--hero-navbar-offset);
-    background-attachment: fixed;
-    background-color: var(--accent-dark);
-}
-
-.hero-banner-link {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-}
-
-.carousel-slide .hero-banner-mobile-cta {
-    display: none;
-    position: relative;
-    z-index: 2;
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .carousel-slide,
-    .carousel-slide--graphic {
+    .carousel-slide {
         background-attachment: scroll;
     }
 }
 
-.carousel-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: var(--carousel-arrow-size);
-    height: var(--carousel-arrow-size);
-    border-radius: var(--radius-circle);
-    background-color: var(--surface-overlay-subtle);
-    border: 1px solid var(--border-overlay-subtle);
-    color: var(--bg-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 10;
-    transition: var(--transition-smooth);
-    backdrop-filter: blur(6px);
-}
-
-.carousel-arrow--prev {
-    left: var(--spacing-lg);
-}
-
-.carousel-arrow--next {
-    right: var(--spacing-lg);
-}
-
-.carousel-arrow:hover,
-.carousel-arrow:focus-visible {
-    background-color: var(--accent-gold);
-    border-color: var(--accent-gold);
-    color: var(--accent-dark);
-}
-
 .carousel-dots {
     position: absolute;
-    bottom: var(--spacing-sm);
+    bottom: var(--spacing-xl);
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -973,34 +908,6 @@ footer {
     .carousel-slide .btn-primary {
         padding: 0.8rem 2rem;
         font-size: 0.9rem;
-    }
-
-    .hero-carousel-container {
-        height: 100svh;
-    }
-
-    .carousel-slide--graphic {
-        align-items: flex-end;
-        padding: var(--spacing-lg) 0 var(--mobile-banner-cta-offset);
-        background-attachment: scroll;
-        background-position: center var(--mobile-banner-pos-y);
-    }
-
-    .carousel-slide .hero-banner-mobile-cta {
-        display: inline-block;
-    }
-
-    .carousel-arrow {
-        width: var(--carousel-arrow-size-mobile);
-        height: var(--carousel-arrow-size-mobile);
-    }
-
-    .carousel-arrow--prev {
-        left: var(--spacing-sm);
-    }
-
-    .carousel-arrow--next {
-        right: var(--spacing-sm);
     }
 
     .section-title {

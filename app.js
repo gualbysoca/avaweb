@@ -106,8 +106,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Carousel Logic
     const slides = document.querySelectorAll('.carousel-slide');
     const dots = document.querySelectorAll('.dot');
-    const prevBtn = document.querySelector('.carousel-arrow--prev');
-    const nextBtn = document.querySelector('.carousel-arrow--next');
     const CAROUSEL_AUTOPLAY_MS = 6000;
     const SWIPE_THRESHOLD_PX = 50;
     let currentSlideIndex = 0;
@@ -158,20 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
             resetCarousel();
         });
     });
-
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            prevSlide();
-            resetCarousel();
-        });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            nextSlide();
-            resetCarousel();
-        });
-    }
 
     // Touch Swipe & Hover Pause Logic for Carousel
     const carouselContainer = document.querySelector('.hero-carousel-container');
